@@ -1,0 +1,145 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #080d16;
+  color: #f3e5c7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#game-shell {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+#game-shell {
+  position: relative;
+  isolation: isolate;
+  background: #080d16;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+#boot-status {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: rgba(243, 229, 199, 0.84);
+  background: #080d16;
+  font: 500 13px ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+#boot-status[hidden] {
+  display: none;
+}
+
+.boot-seal {
+  color: #df9a61;
+  animation: seal-turn 1.8s linear infinite;
+}
+
+@keyframes seal-turn {
+  to { transform: rotate(360deg); }
+}
+
+#fatal {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 38%, rgba(30, 42, 56, 0.92), rgba(5, 9, 15, 0.98) 70%);
+}
+
+.fatal-card {
+  width: min(100%, 520px);
+  padding: clamp(28px, 6vw, 52px);
+  border: 1px solid rgba(232, 174, 112, 0.45);
+  background: linear-gradient(150deg, rgba(24, 35, 48, 0.98), rgba(12, 19, 29, 0.98));
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.58), inset 0 1px rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.fatal-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 24px;
+  place-items: center;
+  border: 1px solid rgba(240, 162, 97, 0.68);
+  border-radius: 50%;
+  color: #f0a261;
+  font: 700 21px Georgia, serif;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #dc9a61;
+  font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.2em;
+}
+
+.fatal-card h1 {
+  margin: 0;
+  color: #f3e5c7;
+  font: 600 clamp(27px, 5vw, 40px) Georgia, "Times New Roman", serif;
+  line-height: 1.08;
+}
+
+.fatal-card > p:not(.eyebrow) {
+  margin: 18px 0 28px;
+  color: rgba(231, 224, 207, 0.76);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.fatal-card button {
+  min-height: 46px;
+  padding: 0 24px;
+  border: 1px solid #e6ae78;
+  background: #d28a55;
+  color: #1a120d;
+  font: 700 13px ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.fatal-card button:hover,
+.fatal-card button:focus-visible {
+  background: #f0b87e;
+  outline: 2px solid #f3e5c7;
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .fatal-card {
+    padding: 30px 22px;
+  }
+}

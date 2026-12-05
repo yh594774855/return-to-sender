@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d16" />
+    <meta
+      name="description"
+      content="A haunted post office. One enchanted glaive. Every letter comes back around."
+    />
+    <title>Return to Sender</title>
+    <style>
+      html, body { margin: 0; min-width: 320px; min-height: 100%; background: #080d16; }
+      body { overflow: hidden; }
+      #fatal[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main id="game-shell" aria-label="Return to Sender game">
+      <canvas id="game" tabindex="0" aria-label="Game area"></canvas>
+      <div id="boot-status" role="status" aria-live="polite">
+        <span class="boot-seal" aria-hidden="true">✦</span>
+        <span>Winding up the night shift…</span>
+      </div>
+      <div id="fatal" hidden role="alert" aria-live="assertive">
+        <section class="fatal-card">
+          <div class="fatal-mark" aria-hidden="true">!</div>
+          <p class="eyebrow">NIGHT SHIFT INTERRUPTED</p>
+          <h1 id="fatal-title">The mailroom went quiet.</h1>
+          <p id="fatal-message">Something went wrong while the game was starting.</p>
+          <button id="fatal-reload" type="button">Reload game</button>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

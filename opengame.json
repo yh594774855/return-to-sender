@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opengame.io/schema/opengame.json",
+  "title": "Return to Sender",
+  "tagline": "The haunted post office has one last delivery, and your glaive always comes back.",
+  "description": "A haunted post office is overrun with hostile mail. Throw your enchanted glaive through the night shift, then call it back to carve a path home and reflect enemy shots at their senders. Survive five floors, master the room layouts, and deliver the final letter to the Postmaster.",
+  "genre": "action-adventure",
+  "kind": "game",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "controls": "auto",
+  "players": "auto"
+}
